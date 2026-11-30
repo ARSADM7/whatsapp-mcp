@@ -29,7 +29,10 @@ Use `examples/vscode.mcp.json` as `.vscode/mcp.json`
 
 ## ChatGPT
 
-Remote-only — see [`CHATGPT.md`](CHATGPT.md).
+Remote-only — see [`CHATGPT.md`](CHATGPT.md). For the full phone-hosted
+setup (Termux + tunnel + ChatGPT), use
+[`TERMUX_CHATGPT.md`](TERMUX_CHATGPT.md) and
+[`../docs/TERMUX.md`](../docs/TERMUX.md).
 
 ## Any other MCP client
 

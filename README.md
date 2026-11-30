@@ -112,6 +112,15 @@ WHATSAPP_API_BASE_URL=http://localhost:8081/api  # for server 2
 Run each instance from its own copy of the repo (each needs its own
 `store/`).
 
+## 📱 Run it on your phone (Termux) — incl. ChatGPT access
+
+No PC? The whole stack runs in **Termux on Android**: bridge, MCP server
+and an authenticated-style Cloudflare tunnel that ChatGPT can connect to
+as a remote MCP. One-command install (`scripts/install-termux.sh`),
+guided start (`scripts/start-termux.sh`), full guide in
+[docs/TERMUX.md](docs/TERMUX.md), and a dedicated agent prompt in
+[prompts/TERMUX_CHATGPT.md](prompts/TERMUX_CHATGPT.md).
+
 ## 🤖 Install with an AI agent (recommended)
 
 Don't want to run commands yourself? Copy the universal prompt in
