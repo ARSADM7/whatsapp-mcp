@@ -14,7 +14,7 @@ Work step by step. After each step, verify before continuing. If a step
 fails, read docs/TROUBLESHOOTING.md in the repo before improvising.
 
 STEP 1 — Get the code
-  git clone https://github.com/YOUR-USERNAME/whatsapp-mcp.git
+  git clone https://github.com/ARSADM7/whatsapp-mcp.git
   cd whatsapp-mcp
   (If I gave you a local path or zip instead, use that.)
 

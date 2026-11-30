@@ -51,7 +51,7 @@
 ### 2. Install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/whatsapp-mcp.git
+git clone https://github.com/ARSADM7/whatsapp-mcp.git
 cd whatsapp-mcp
 ./scripts/install.sh
 ```

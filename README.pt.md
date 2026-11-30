@@ -32,7 +32,7 @@
 **Requisitos:** Go ≥ 1.23, Python ≥ 3.11, uv (recomendado), uma conta WhatsApp.
 
 ```bash
-git clone https://github.com/O-TEU-USERNAME/whatsapp-mcp.git
+git clone https://github.com/ARSADM7/whatsapp-mcp.git
 cd whatsapp-mcp
 ./scripts/install.sh        # compila a ponte e instala o servidor
 ./scripts/start-bridge.sh   # primeira vez: mostra o código de emparelhamento

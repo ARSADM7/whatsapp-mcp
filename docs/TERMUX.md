@@ -16,7 +16,7 @@ In Termux:
 
 ```bash
 pkg install -y git
-git clone https://github.com/YOUR-USERNAME/whatsapp-mcp.git
+git clone https://github.com/ARSADM7/whatsapp-mcp.git
 cd whatsapp-mcp
 bash scripts/install-termux.sh
 ```

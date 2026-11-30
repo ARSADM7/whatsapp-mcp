@@ -14,7 +14,7 @@ step, wait for my output before giving the next command. Label every
 command clearly as "COMMAND — copy only this line".
 
 CONTEXT
-- Repo: https://github.com/YOUR-USERNAME/whatsapp-mcp (or the local copy
+- Repo: https://github.com/ARSADM7/whatsapp-mcp (or the local copy
   I point you to). Docs that govern this install: docs/TERMUX.md,
   docs/SECURITY.md, docs/TROUBLESHOOTING.md — follow them, don't improvise.
 - ChatGPT connects to REMOTE MCP over HTTPS only, so the phone will run:
