@@ -131,7 +131,7 @@ code step. Per-agent notes are in [`prompts/`](prompts/).
 
 ## 🧰 Tool reference
 
-All 120 tools, grouped and described: **[docs/FUNCTIONS.md](docs/FUNCTIONS.md)**.
+All 141 tools, grouped and described: **[docs/FUNCTIONS.md](docs/FUNCTIONS.md)**.
 
 | Area | Examples |
 |---|---|
@@ -159,7 +159,7 @@ All 120 tools, grouped and described: **[docs/FUNCTIONS.md](docs/FUNCTIONS.md)**
 - **`whatsapp-bridge/`** (Go) — holds the linked-device session, exposes
   `/api/send`, `/api/download` and a generic `/api/action` endpoint, and
   logs events (receipts, poll votes) to `store/*.jsonl`.
-- **`whatsapp-mcp-server/`** (Python, FastMCP) — exposes the 120 tools;
+- **`whatsapp-mcp-server/`** (Python, FastMCP) — exposes the 141 tools;
   most call the bridge, some read the local message store directly.
 - **`third_party/whatsmeow/`** — vendored whatsmeow (MPL-2.0) with one
   added file exporting three channel operations the library keeps
@@ -210,7 +210,7 @@ re-pairing (≈ every few weeks WhatsApp may ask you to link again).
 
 - This project's code: **MIT** (see [LICENSE](LICENSE)).
 - Built on [lharries/whatsapp-mcp](https://github.com/lharries/whatsapp-mcp)
-  (MIT) — the original 12-tool server this project expands to 120 tools.
+  (MIT) — the original 12-tool server this project expands to 141 tools.
 - The bridge uses [whatsmeow](https://github.com/tulir/whatsmeow) by
   Tulir Asokan (MPL-2.0), vendored under `third_party/` with its license
   intact and one added file (documented there).

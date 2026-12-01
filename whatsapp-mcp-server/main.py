@@ -845,6 +845,116 @@ def set_default_disappearing_timer(seconds: int) -> Dict[str, Any]:
     return _extra.api_action("set_default_disappearing_timer", seconds=seconds)
 
 
+# ---- Phase A (2026-12-01): local-store analytics, read-only ----
+# All of these read the LOCAL store (messages.db) only — coverage depends on
+# bridge sync history — except get_group_admin_directory (live read).
+
+@mcp.tool()
+def search_all_conversations(query: str, chat_jid: Optional[str] = None, sender: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, limit: int = 30) -> List[Dict[str, Any]]:
+    """Search message text across ALL chats in the LOCAL store (messages.db). Returns chat name/jid, sender, timestamp and a snippet. Coverage depends on bridge sync history."""
+    return _extra.search_all_conversations(query, chat_jid=chat_jid, sender=sender, date_from=date_from, date_to=date_to, limit=limit)
+
+@mcp.tool()
+def get_business_followup_queue(days_back: int = 7, inactivity_hours: float = 24, limit: int = 30) -> Dict[str, Any]:
+    """DM chats (no groups/channels/status) in the LOCAL store whose last message is from the other side and has been waiting at least inactivity_hours: who is waiting for a business reply, and for how long."""
+    return _extra.get_business_followup_queue(days_back=days_back, inactivity_hours=inactivity_hours, limit=limit)
+
+@mcp.tool()
+def generate_daily_business_digest(date: Optional[str] = None) -> Dict[str, Any]:
+    """Daily digest from the LOCAL store: messages received/sent, active chats, unanswered DMs and busiest chats for one day (default today). Local-store based; coverage depends on sync."""
+    return _extra.generate_daily_business_digest(date=date)
+
+@mcp.tool()
+def detect_customer_purchase_intent(days_back: int = 7, limit: int = 30) -> Dict[str, Any]:
+    """Detect buying signals in incoming messages using KEYWORD RULES ONLY (no AI): preço, quanto custa, quero comprar, encomenda, pagamento, M-Pesa, e-Mola, price, buy, order... Reads the LOCAL store; a match is a keyword hit, not proof of intent."""
+    return _extra.detect_customer_purchase_intent(days_back=days_back, limit=limit)
+
+@mcp.tool()
+def get_sender_message_statistics(chat_jid: str, days_back: int = 30) -> Dict[str, Any]:
+    """Message counts per sender in one chat, from the LOCAL store."""
+    return _extra.get_sender_message_statistics(chat_jid, days_back=days_back)
+
+@mcp.tool()
+def get_message_type_distribution(chat_jid: Optional[str] = None, days_back: int = 30) -> Dict[str, Any]:
+    """Counts by message type (text/image/video/audio/document/sticker) in the LOCAL store, for one chat or all chats."""
+    return _extra.get_message_type_distribution(chat_jid=chat_jid, days_back=days_back)
+
+@mcp.tool()
+def get_keyword_frequency_report(keywords: List[str], days_back: int = 30) -> Dict[str, Any]:
+    """Count how many messages in the LOCAL store mention each keyword."""
+    return _extra.get_keyword_frequency_report(keywords, days_back=days_back)
+
+@mcp.tool()
+def get_activity_hour_heatmap(chat_jid: Optional[str] = None, days_back: int = 30) -> Dict[str, Any]:
+    """Message counts by hour of day (0-23) and by weekday, from the LOCAL store."""
+    return _extra.get_activity_hour_heatmap(chat_jid=chat_jid, days_back=days_back)
+
+@mcp.tool()
+def get_link_domain_statistics(chat_jid: Optional[str] = None, days_back: int = 30) -> Dict[str, Any]:
+    """Top domains of URLs shared in messages (LOCAL store), top 20."""
+    return _extra.get_link_domain_statistics(chat_jid=chat_jid, days_back=days_back)
+
+@mcp.tool()
+def get_longest_conversations(days_back: int = 30, limit: int = 20) -> List[Dict[str, Any]]:
+    """Chats ranked by number of messages in the period, from the LOCAL store."""
+    return _extra.get_longest_conversations(days_back=days_back, limit=limit)
+
+@mcp.tool()
+def get_silent_chats_report(inactive_days: int = 14, limit: int = 30) -> Dict[str, Any]:
+    """Chats whose last message is older than inactive_days, from the LOCAL store."""
+    return _extra.get_silent_chats_report(inactive_days=inactive_days, limit=limit)
+
+@mcp.tool()
+def get_group_participation_ranking(group_jid: str, days_back: int = 30) -> Dict[str, Any]:
+    """Senders ranked by message count (with share %) in a group, from the LOCAL store."""
+    return _extra.get_group_participation_ranking(group_jid, days_back=days_back)
+
+@mcp.tool()
+def export_chat_to_csv(chat_jid: str, limit: int = 500) -> Dict[str, Any]:
+    """Export a chat's latest messages from the LOCAL store to a CSV file under ~/workspace/whatsapp-mcp/exports/; returns path and row count."""
+    return _extra.export_chat_to_csv(chat_jid, limit=limit)
+
+@mcp.tool()
+def export_chat_to_json(chat_jid: str, limit: int = 500) -> Dict[str, Any]:
+    """Export a chat's latest messages from the LOCAL store to a JSON file under ~/workspace/whatsapp-mcp/exports/; returns path and row count."""
+    return _extra.export_chat_to_json(chat_jid, limit=limit)
+
+@mcp.tool()
+def export_chat_to_markdown(chat_jid: str, limit: int = 500) -> Dict[str, Any]:
+    """Export a chat's latest messages from the LOCAL store to a Markdown transcript under ~/workspace/whatsapp-mcp/exports/; returns path and row count."""
+    return _extra.export_chat_to_markdown(chat_jid, limit=limit)
+
+@mcp.tool()
+def get_voice_note_inventory(chat_jid: Optional[str] = None, days_back: int = 30, limit: int = 100) -> Dict[str, Any]:
+    """List/count voice and audio notes (chat, sender, timestamp, size) from the LOCAL store."""
+    return _extra.get_voice_note_inventory(chat_jid=chat_jid, days_back=days_back, limit=limit)
+
+@mcp.tool()
+def get_document_inventory(days_back: int = 30, limit: int = 100) -> Dict[str, Any]:
+    """List documents (filename, chat, sender, timestamp, size) from the LOCAL store."""
+    return _extra.get_document_inventory(days_back=days_back, limit=limit)
+
+@mcp.tool()
+def get_media_storage_report() -> Dict[str, Any]:
+    """Total media size and file count by type across the whole LOCAL store."""
+    return _extra.get_media_storage_report()
+
+@mcp.tool()
+def get_duplicate_media_files(limit: int = 50) -> Dict[str, Any]:
+    """Media files stored more than once in the LOCAL store, grouped by file hash (or URL when no hash)."""
+    return _extra.get_duplicate_media_files(limit=limit)
+
+@mcp.tool()
+def get_group_admin_directory(group_jid: str) -> Dict[str, Any]:
+    """Structured directory of a group's owner, super-admins and admins (live read via the bridge's group info; read-only)."""
+    return _extra.get_group_admin_directory(group_jid)
+
+@mcp.tool()
+def find_unanswered_group_questions(group_jid: str, hours_back: int = 48) -> Dict[str, Any]:
+    """HEURISTIC over the LOCAL store: group messages containing '?' with no later message from a different sender in the stored history. A later message only proves the topic moved on, not that the question was answered."""
+    return _extra.find_unanswered_group_questions(group_jid, hours_back=hours_back)
+
+
 if __name__ == "__main__":
     # Initialize and run the server
     mcp.run(transport='stdio')

@@ -10,7 +10,7 @@
 
 ## ✨ Destaques
 
-- **120 ferramentas MCP** sobre a biblioteca whatsmeow: chats, mídia,
+- **141 ferramentas MCP** sobre a biblioteca whatsmeow: chats, mídia,
   reacções, editar, apagar para todos, enquetes (criar, resultados **e
   votar**), eventos de grupo, localização, contactos, stickers e mídia
   "ver uma vez".
@@ -63,7 +63,7 @@ ferramenta `get_session_status` responde com o teu número.
 
 ## 📚 Documentação
 
-- [docs/FUNCTIONS.md](docs/FUNCTIONS.md) — as 120 ferramentas, por área
+- [docs/FUNCTIONS.md](docs/FUNCTIONS.md) — as 141 ferramentas, por área
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — como as peças encaixam
 - [docs/SECURITY.md](docs/SECURITY.md) — segurança e boas práticas
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — problemas comuns
@@ -83,7 +83,7 @@ do app state).
 
 Código deste projecto: **MIT**. Baseado em
 [lharries/whatsapp-mcp](https://github.com/lharries/whatsapp-mcp) (MIT),
-expandido de 12 para 120 ferramentas. Usa
+expandido de 12 para 141 ferramentas. Usa
 [whatsmeow](https://github.com/tulir/whatsmeow) (MPL-2.0), incluída em
 `third_party/` com a licença intacta e um ficheiro adicionado, documentado.
 Sem afiliação com a WhatsApp LLC ou a Meta. Envio em massa/spam está fora

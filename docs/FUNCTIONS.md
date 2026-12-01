@@ -172,3 +172,9 @@
 | `set_default_disappearing_timer` | Set the default disappearing-messages timer for new chats. |
 
 Uncategorised: []
+
+## Phase A additions (v1.1, +21 local read-only tools)
+
+search_all_conversations, get_business_followup_queue, generate_daily_business_digest, detect_customer_purchase_intent, get_sender_message_statistics, get_message_type_distribution, get_keyword_frequency_report, get_activity_hour_heatmap, get_link_domain_statistics, get_longest_conversations, get_silent_chats_report, get_group_participation_ranking, export_chat_to_csv, export_chat_to_json, export_chat_to_markdown, get_voice_note_inventory, get_document_inventory, get_media_storage_report, get_duplicate_media_files, get_group_admin_directory, find_unanswered_group_questions
+
+All read the local message store (messages.db); coverage depends on bridge sync. Proposed via ChatGPT design session (147 proposals), implemented and live-tested 2026-12-01.
